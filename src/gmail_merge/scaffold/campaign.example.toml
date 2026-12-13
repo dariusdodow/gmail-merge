@@ -1,0 +1,44 @@
+# gmail-merge campaign file. Paths are relative to this file.
+# Docs: https://github.com/dariusdodow/gmail-merge#campaign-file
+
+# Unique name; used to track who already got this campaign.
+name = "my-first-campaign"
+
+# CSV with at least an "email" column. Other columns become {{placeholders}}.
+contacts = "contacts.csv"
+
+# Plain-text template. The first line must be "Subject: ...".
+template = "template.txt"
+
+# Optional HTML version (sent together with the plain text one).
+# html_template = "template.html"
+
+# Optional: display name for the From header, Reply-To, Cc/Bcc on every email.
+# from_name = "Your Name"
+# reply_to = "replies@example.com"
+# cc = []
+# bcc = []
+
+# Treat out-of-office / auto-replies as real replies (stops follow-ups)?
+count_auto_replies = false
+
+[limits]
+# Gmail allows ~500 emails per 24h on free accounts, ~2000 on Google Workspace.
+daily_limit = 400
+# Random pause between two emails, in seconds.
+min_delay_seconds = 20
+max_delay_seconds = 60
+
+# Follow-ups go out in the same thread, only to contacts who haven't replied.
+# after_days counts from the previous email.
+[[followups]]
+after_days = 3
+template = "followup1.txt"
+
+[[followups]]
+after_days = 5
+template = "followup2.txt"
+
+# [[followups]]
+# after_days = 7
+# template = "followup3.txt"

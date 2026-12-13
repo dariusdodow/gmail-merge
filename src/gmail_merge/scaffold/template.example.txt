@@ -1,0 +1,10 @@
+Subject: Quick question about {{company|your team}}
+
+Hi {{first_name|there}},
+
+I came across {{company|your company}} and had a quick idea for your work as {{role|a leader there}}.
+
+Would you be open to a 15-minute call next week?
+
+Best,
+Your Name

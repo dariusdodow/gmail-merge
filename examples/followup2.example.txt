@@ -1,0 +1,6 @@
+Hi {{first_name|there}},
+
+I don't want to be a pest, so this is my last note. If the timing isn't right for {{company|your team}}, no worries at all.
+
+Best,
+Your Name

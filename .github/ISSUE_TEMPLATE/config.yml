@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/dariusdodow/gmail-merge/security/advisories/new
+    about: Please report security issues privately, not in public issues.
+  - name: Setup help (Google Cloud / OAuth)
+    url: https://github.com/dariusdodow/gmail-merge#google-cloud-setup-one-time-5-minutes
+    about: Step-by-step OAuth setup guide and FAQ in the README.
