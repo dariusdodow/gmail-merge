@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `status --export FILE` exports the selected campaigns' contact statuses and original fields to an Excel-compatible UTF-8 CSV.
+
 ## [1.0.0] - 2026-12-13
 
 First public release.
