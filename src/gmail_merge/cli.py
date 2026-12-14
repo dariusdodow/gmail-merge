@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import json
 import shutil
 import sys
 from importlib import resources
@@ -195,6 +197,32 @@ def cmd_status(args: argparse.Namespace, ctx: Context) -> int:
             _print_summary(store, name, steps)
             if args.list:
                 _print_list(store, name)
+        if args.export:
+            fields = [
+                "email",
+                "status",
+                "stage",
+                "first_sent_at",
+                "last_sent_at",
+                "replied_at",
+                "bounced_at",
+                "last_error",
+                "data",
+            ]
+            with (
+                Path(args.export).expanduser().open("w", encoding="utf-8-sig", newline="") as stream
+            ):
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                for name in names:
+                    for row in store.list(name):
+                        record = {field: getattr(row, field) for field in fields}
+                        for field in ("first_sent_at", "last_sent_at", "replied_at", "bounced_at"):
+                            value = record[field]
+                            record[field] = value.isoformat(timespec="seconds") if value else ""
+                        record["data"] = json.dumps(row.data, ensure_ascii=False)
+                        writer.writerow(record)
+            print(f"Exported status to {args.export}")
     return EXIT_OK
 
 
@@ -264,6 +292,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_status.add_argument("--list", action="store_true", help="show every contact")
     p_status.add_argument("--all", action="store_true", help="show every campaign in the database")
+    p_status.add_argument(
+        "--export", metavar="FILE", help="export contact status to a UTF-8 CSV file"
+    )
     return parser
 
 

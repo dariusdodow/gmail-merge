@@ -329,7 +329,14 @@ template = "followup1.txt"
 | `gmail-merge init [DIR] [--auth]` | create starter files in `DIR` (default: current folder); `--auth` signs in right away |
 | `gmail-merge send [--dry-run] [--limit N] [--yes] [--allow-missing]` | send the first email to every contact who hasn't had it |
 | `gmail-merge followup [--dry-run] [--limit N] [--yes]` | check replies and send the follow-ups that are due |
-| `gmail-merge status [--refresh] [--list] [--all]` | summary per status; `--refresh` checks Gmail for new replies and bounces; `--list` shows every contact |
+| `gmail-merge status [--refresh] [--list] [--all] [--export FILE]` | summary per status; `--refresh` checks Gmail for new replies and bounces; `--list` shows every contact; `--export` saves contact status to CSV |
+
+Export a campaign with `gmail-merge status --export results.csv`. Add `--all` to export
+all campaigns in the database. The UTF-8 CSV includes an Excel-compatible BOM, status,
+follow-up stage, ISO timestamps (blank when unavailable), last error, and original
+contact fields as JSON in the `data` column. Exporting alone does not connect to Gmail;
+use `--refresh` explicitly to update replies and bounces first. The output path is
+relative to the current directory, and an existing file is overwritten.
 
 Options shared by `send`, `followup` and `status`:
 
@@ -389,7 +396,7 @@ Yes. Any account that can use the Gmail API works. For Workspace you can choose 
 
 Contributions are welcome! Items marked 🟢 are good first issues.
 
-- [ ] 🟢 `status --export results.csv`: export per-contact status to CSV
+- [x] 🟢 `status --export results.csv`: export per-contact status to CSV
 - [ ] 🟢 Spintax in templates: `{Hi|Hello|Hey} {{first_name}}`
 - [ ] 🟢 Do-not-contact list: skip any address listed in `unsubscribed.txt`
 - [ ] 🟢 `send --dry-run --preview-dir previews/`: write each rendered email to an `.html`/`.txt` file
